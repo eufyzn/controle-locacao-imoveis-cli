@@ -56,6 +56,6 @@ O banco de dados (`banco.db`) possui 3 tabelas conectadas por chaves estrangeira
 
 ## Integrantes do Grupo
 
-* Nome do Integrante 1
-* Nome do Integrante 2
-* Nome do Integrante 3
+* Eufy Ribeiro
+* Bruno Guilherme
+* Jose Arthur 
