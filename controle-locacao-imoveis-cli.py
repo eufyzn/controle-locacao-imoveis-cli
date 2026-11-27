@@ -1,16 +1,23 @@
 import sqlite3
+
 conexao = sqlite3.connect("banco.db")
+conexao.execute("PRAGMA foreign_keys = ON")
 cursor = conexao.cursor()
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS Imovel (
-id_imovel INTEGER PRIMARY KEY AUTOINCREMENT,
-rua TEXT NOT NULL,
-bairro TEXT UNIQUE NOT NULL,
-numero INTEGER NOT NULL,
-Valor_aluguel_base REAL NOT NULL,
-status TEXT NOT NULL
-)
+
+cursor.executescript("""
+CREATE TABLE IF NOT EXISTS Contrato (
+    id_inquilino INTEGER NOT NULL,
+    id_imovel INTEGER NOT NULL,
+    data_inicio TEXT NOT NULL,
+    data_fim TEXT NOT NULL,
+    valor_acordado REAL NOT NULL,
+    dia_vencimento INTEGER NOT NULL,
+    PRIMARY KEY (id_inquilino, id_imovel),
+    FOREIGN KEY (id_inquilino) REFERENCES Inquilinos (id_inquilino) ON DELETE RESTRICT,
+    FOREIGN KEY (id_imovel) REFERENCES Imovel (id_imovel) ON DELETE RESTRICT
+);
 """)
+
 conexao.commit()
 conexao.close()
-print("Tabela criada!")
+print("Tabela Contrato criada com sucesso!")
