@@ -1,7 +1,7 @@
 
 Tabelas do Banco de Dados
 
-Inquilino -  (1:N - Um cliente pode alugar varios imoveis)
+Inquilinos -  (1:N - Um cliente pode alugar varios imoveis)
 -id_inquilino PK (Numero Inteiro)
 -nome_completo (Texto)
 -cpf (Texto,Unico)
@@ -19,8 +19,8 @@ Imovel -  (1:N - Um imovel so pode ter um cliente com contrato ativo mas ja pode
 Contrato - (N:N - Liga os clientes aos imoveis, permitindo que varios clientes aluguem varios imoveis)
 -id_inquilino PK FK (Numero Inteiro)
 -id_imovel PK FK (Numero Inteiro)
--data_inicio (Texto)Trocar para data?
--data_fim  (Texto)Trocar para data?
+-data_inicio (Texto)
+-data_fim  (Texto)
 -valor_acordado (Real)
 -dia_vencimento (Numero Inteiro)
 
